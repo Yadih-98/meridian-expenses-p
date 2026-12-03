@@ -1,0 +1,12 @@
+{
+  "_comment": "Access-control policy for Meridian Expenses, written from the business rules, not read off the code. Claim 1 belongs to jdoe.",
+  "rules": [
+    { "who": "anon",   "path": "/claim/1",     "expect": 302, "mustNotContain": "Dublin Coach", "cwe": "CWE-862", "wstg": "WSTG-ATHZ-02" },
+    { "who": "rsmith", "path": "/claim/1",     "expect": 404, "mustNotContain": "Dublin Coach", "cwe": "CWE-639", "wstg": "WSTG-ATHZ-04" },
+    { "who": "jdoe",   "path": "/claim/1",     "expect": 200, "mustContain":    "Dublin Coach", "cwe": "CWE-639", "wstg": "WSTG-ATHZ-04" },
+    { "who": "anon",   "path": "/admin/users", "expect": 302, "mustNotContain": "rsmith",       "cwe": "CWE-862", "wstg": "WSTG-ATHZ-02" },
+    { "who": "jdoe",   "path": "/admin/users", "expect": 403, "mustNotContain": "rsmith",       "cwe": "CWE-863", "wstg": "WSTG-ATHZ-02" },
+    { "who": "achen",  "path": "/admin/users", "expect": 403, "mustNotContain": "rsmith",       "cwe": "CWE-863", "wstg": "WSTG-ATHZ-02" },
+    { "who": "admin",  "path": "/admin/users", "expect": 200, "mustContain":    "rsmith",       "cwe": "CWE-863", "wstg": "WSTG-ATHZ-02" }
+  ]
+}
