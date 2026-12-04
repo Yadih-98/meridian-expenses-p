@@ -102,11 +102,12 @@ app.get('/export', (req, res) => {
     () => res.download(out));
 });
 
-
 app.post('/profile', (req, res) => {
   const u = currentUser(req);
-  const fields = Object.keys(req.body).map((k) => `${k} = '${req.body[k]}'`).join(', ');
-  db.exec(`UPDATE users SET ${fields} WHERE id = ${u.uid}`);
+  if (!u) return res.redirect('/login');
+  // CA2 fix (CWE-915): only the display name may be changed, never role or password.
+  const name = String(req.body.name || '').trim().slice(0, 100);
+  if (name) db.prepare('UPDATE users SET name = ? WHERE id = ?').run(name, u.uid);
   res.redirect('/');
 });
 
