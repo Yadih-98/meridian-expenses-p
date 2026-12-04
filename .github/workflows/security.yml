@@ -53,3 +53,16 @@ jobs:
       - run: npm ci
       - name: npm audit - high or critical in runtime dependencies fail
         run: npm audit --audit-level=high --omit=dev
+
+  custom-tests:
+    name: Custom security tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm install --no-save jest@29 supertest@7
+      - name: Access-control and business-rule tests - any failure fails the build
+        run: npx jest tests/security --verbose
