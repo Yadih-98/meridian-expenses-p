@@ -73,7 +73,7 @@ app.get('/claim/:id', (req, res) => {
   } catch (e) {
     return res.redirect('/login');
   }
-  const row = db.prepare('SELECT * FROM claims WHERE id = ? AND user_id = ?').get(req.params.id, user.uid);
+  const row = db.prepare('SELECT * FROM claims WHERE id = ?').get(req.params.id);
   if (!row) return res.status(404).send('Not found');
   res.render('claim', { c: row });
 });
